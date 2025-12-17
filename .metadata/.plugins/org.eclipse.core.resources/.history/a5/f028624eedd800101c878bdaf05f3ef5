@@ -1,0 +1,12 @@
+public enum CategoryType {
+    ATMOSPHERE,
+    SOCIAL_ANIMAL,
+    WEAPON,
+    SPORTS,
+    PLANT,
+    HOME,
+    HOUSE,
+    FLAT,
+    FARM_HOUSE,
+    BUNGALOW
+}

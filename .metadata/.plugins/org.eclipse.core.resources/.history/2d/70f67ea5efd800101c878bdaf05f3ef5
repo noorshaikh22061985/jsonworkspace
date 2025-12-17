@@ -1,0 +1,20 @@
+package com.example.demo;
+
+public class Guest {
+	
+	 private Long id;
+	 private String name;
+	 private String party;
+	 private boolean pray;
+	 
+	 
+	 public Guest(Long id, String name, String party, boolean pray) {
+		super();
+		this.id = id;
+		this.name = name;
+		this.party = party;
+		this.pray = true;
+	}
+	
+
+}

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Vue Hello World</title>
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+
+<div id="app">
+  {{ message }}
+</div>
+
+<script>
+  const { createApp } = Vue;
+
+  createApp({
+    data() {
+      return {
+        message: 'Hello World from Vue! Specs, , Glasses, Lens, Frames, Goggles '
+      }
+    }
+  }).mount('#app');
+</script>
+
+</body>
+</html>

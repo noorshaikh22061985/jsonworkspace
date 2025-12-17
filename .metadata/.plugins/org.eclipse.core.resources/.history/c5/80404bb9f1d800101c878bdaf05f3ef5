@@ -1,0 +1,22 @@
+package com.example.demo;
+
+import java.util.List;
+import java.util.stream.IntStream;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+import com.example.demo.controller.Audience;
+import com.example.demo.controller.Guest;
+
+@SpringBootApplication
+public class DemoApplication {
+
+	public static void main(String[] args) {
+		
+		GuestWelcome();
+		SpringApplication.run(DemoApplication.class, args);
+	}
+
+
+}

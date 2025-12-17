@@ -1,0 +1,64 @@
+package com.example.demo.controller;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.IntStream;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.example.demo.Guest;
+import com.example.demo.model.AtmosphereDetails;
+import com.example.demo.model.CategoryType;
+import com.example.demo.model.GenericItem;
+import com.example.demo.model.PropertyDetails;
+
+@RestController
+@RequestMapping("/api/items")
+public class GenericController {
+
+    private final List<GenericItem<?>> items = new ArrayList<>();
+
+    @GetMapping
+    public List<GenericItem<?>> getAllItems() {
+        return items;
+    }
+
+    @PostMapping("/home")
+    public GenericItem<PropertyDetails> addHome() {
+        GenericItem<PropertyDetails> home = new GenericItem<>(
+                1L,
+                "Luxury Bungalow",
+                CategoryType.BUNGALOW,
+                new PropertyDetails("Mumbai", 5, 2_50_00_000)
+        );
+        items.add(home);
+        
+        return home;
+    }
+
+    private void GuestWelcome() {
+		 List<Guest> list = IntStream.rangeClosed(1, 700)
+	                .mapToObj(i -> new Guest(
+	                        (long) i,
+	                        "Guest -" + i,
+	                        i % 3 == 0 ? "INVITE" : i % 3 == 1 ? "CELEBRATE" : "LIVE", false
+	                ))
+	                .toList();
+	        this.iterator = list.iterator();
+	}
+    
+	@PostMapping("/atmosphere")
+    public GenericItem<AtmosphereDetails> addAtmosphere() {
+        GenericItem<AtmosphereDetails> weather = new GenericItem<>(
+                2L,
+                "Monsoon Weather",
+                CategoryType.ATMOSPHERE,
+                new AtmosphereDetails("Cloudy", 85)
+        );
+        items.add(weather);
+        return weather;
+    }
+}

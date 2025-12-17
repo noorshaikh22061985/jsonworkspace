@@ -1,0 +1,58 @@
+package com.example.demo.controller;
+
+import com.example.demo.model.*;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.ArrayList;
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/items")
+public class GenericController {
+
+    private final List<GenericItem<?>> items = new ArrayList<>();
+
+    @GetMapping
+    public List<GenericItem<?>> getAllItems() {
+        return items;
+    }
+
+    @PostMapping("/home")
+    public GenericItem<PropertyDetails> addHome() {
+        GenericItem<PropertyDetails> home = new GenericItem<>(
+                1L,
+                "Luxury Bungalow",
+                CategoryType.BUNGALOW,
+                new PropertyDetails("Mumbai", 5, 2_50_00_000)
+        );
+        items.add(home);
+        
+        GuestWelcome();
+        return home;
+    }
+
+    public GuestWelcome() {
+    	        List<Guest> list = IntStream.rangeClosed(1, 700)
+    	                .mapToObj(i -> new Audience(
+    	                        (long) i,
+    	                        "Guest -" + i,
+    	                        i % 3 == 0 ? "INVITE" : i % 3 == 1 ? "CELEBRATE" : "PRAY"
+    	                ))
+    	                .toList();
+    	        this.iterator = list.iterator();
+    	    }
+		
+	}
+
+	@PostMapping("/atmosphere")
+    public GenericItem<AtmosphereDetails> addAtmosphere() {
+        GenericItem<AtmosphereDetails> weather = new GenericItem<>(
+                2L,
+                "Monsoon Weather",
+                CategoryType.ATMOSPHERE,
+                new AtmosphereDetails("Cloudy", 85)
+        );
+        items.add(weather);
+        return weather;
+    }
+}

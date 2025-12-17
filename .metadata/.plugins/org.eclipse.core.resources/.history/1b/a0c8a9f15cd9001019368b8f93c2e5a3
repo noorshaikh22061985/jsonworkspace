@@ -1,0 +1,15 @@
+package com.example.demo.model;
+
+public enum SoftwareDeveloper {
+    ATMOSPHERE,
+    SOCIAL_ANIMAL,
+    EDUCATION,
+    SPORTS,
+    PLANT,
+    HOME,
+    HOUSE,
+    FLAT,
+    FARM_HOUSE,
+    BUNGALOW,
+    CATALOG
+}
